@@ -12,7 +12,7 @@ import { dagStart } from "@/lib/perioder";
  */
 
 /** Farver til måler og grafer (Cove-paletten). */
-export const COVE_FARVER = ["#3B7BFF", "#E56BA8", "#2BB3C0", "#8B7CF0", "#E8A13A", "#3FB968", "#E5484D"];
+export const COVE_FARVER = ["#7C6CFF", "#E56BA8", "#2BB3C0", "#38BDF8", "#E8A13A", "#3FB968", "#E5484D"];
 
 export async function hentAarsmaal() {
   const [linjer, indst] = await Promise.all([

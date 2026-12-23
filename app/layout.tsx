@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import "./globals.css";
 import "./cove.css";
+import "./glassy.css";
 import { TEMA_KIKS, gyldigtTema, temaKlasser } from "@/lib/tema";
 
 export const metadata: Metadata = {

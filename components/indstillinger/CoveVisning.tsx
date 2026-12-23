@@ -42,9 +42,6 @@ export function CoveVisning({ start }: { start: CoveValg }) {
   };
   return (
     <div className="flex flex-col">
-      <Raekke label="Bue" hjaelp="Hvor runde hjørnerne på vinduet og kortene er.">
-        <Segment label="Bue" valgt={valg.bue} onValg={(bue) => setValg({ bue })} valg={[{ key: "flad", label: "Flad" }, { key: "buet", label: "Buet" }, { key: "dyb", label: "Dyb" }]} />
-      </Raekke>
       <Raekke label="Bevægelse" hjaelp="Reduceret slår animationer og glidende overgange fra.">
         <Segment label="Bevægelse" valgt={valg.bevaegelse} onValg={(bevaegelse) => setValg({ bevaegelse })} valg={[{ key: "fuld", label: "Fuld" }, { key: "reduceret", label: "Reduceret" }]} />
       </Raekke>

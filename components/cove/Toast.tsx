@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div aria-live="polite" className="fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none">
         {toasts.map((t) => (
           <div key={t.id} className="cove-toast pointer-events-auto">
-            <CheckCircle2 className="h-4 w-4 text-[#3B7BFF] shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-[#7C6CFF] shrink-0" />
             {t.tekst}
           </div>
         ))}

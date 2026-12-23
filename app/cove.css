@@ -12,7 +12,7 @@
   --card-foreground: 30 33% 94%;
   --popover: 22 13% 13%;
   --popover-foreground: 30 33% 94%;
-  --primary: 221 100% 70%;           /* lys blå til tekst; knapper bruger #2E6BFF */
+  --primary: 221 100% 70%;           /* lys blå til tekst; knapper bruger #7C6CFF */
   --primary-foreground: 0 0% 100%;
   --secondary: 25 10% 30%;
   --secondary-foreground: 30 33% 94%;
@@ -66,7 +66,7 @@
   --cove-tekst: #F5F1EC;
   --cove-tekst-2: #B9AEA3;
   --cove-tekst-3: #8D8276;
-  --cove-blaa: #3B7BFF;
+  --cove-blaa: #7C6CFF;
   color-scheme: dark;
 }
 
@@ -76,7 +76,7 @@
   font-feature-settings: "cv11", "ss01", "rlig" 1, "calt" 1;
 }
 .cove ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); }
-.cove ::selection { background: rgba(59, 123, 255, .45); color: #fff; }
+.cove ::selection { background: rgba(124, 108, 255, .45); color: #fff; }
 .cove select option { background: #2F2925; color: #F5F1EC; }
 
 /* ---------- Scenen: en sløret, varm stue ---------- */
@@ -266,9 +266,9 @@
 .cove-pille-knap:hover { background: rgba(255, 255, 255, .18); }
 .cove-knap-primaer {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px;
-  border-radius: 999px; background: #2E6BFF; color: #fff; font-weight: 600; font-size: 15px; transition: background .15s, transform .12s;
+  border-radius: 999px; background: #7C6CFF; color: #fff; font-weight: 600; font-size: 15px; transition: background .15s, transform .12s;
 }
-.cove-knap-primaer:hover { background: #3B7BFF; }
+.cove-knap-primaer:hover { background: #7C6CFF; }
 .cove-knap-primaer:active { transform: translateY(1px); }
 .cove-kbd { font: 600 11px/1 Inter, system-ui, sans-serif; padding: 4px 7px; border-radius: 7px; background: rgba(255, 255, 255, .10); color: var(--cove-tekst-2); }
 .cove-kort-under .cove-kort {
@@ -326,7 +326,7 @@
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .cove .glas::before, .cove .glas::after { display: none; }
-.cove .glas.toning-blaa { background: rgba(59, 123, 255, .14) !important; box-shadow: 0 0 0 1px rgba(91, 146, 255, .36) !important; }
+.cove .glas.toning-blaa { background: rgba(124, 108, 255, .14) !important; box-shadow: 0 0 0 1px rgba(154, 140, 255, .36) !important; }
 .cove .glas.toning-groen { background: rgba(63, 185, 104, .13) !important; box-shadow: 0 0 0 1px rgba(63, 185, 104, .34) !important; }
 .cove .glas.toning-orange { background: rgba(232, 161, 58, .13) !important; box-shadow: 0 0 0 1px rgba(232, 161, 58, .34) !important; }
 .cove .bg-card:not(input):not(select):not(textarea):not(.glas) {
@@ -352,10 +352,10 @@
 /* Knapper: pilleformede. Primær klar blå, sekundær mørkegrå. */
 .cove .knap-glossy {
   white-space: nowrap;
-  background: #2E6BFF !important; border-radius: 999px !important; text-shadow: none;
-  box-shadow: 0 8px 20px -10px rgba(46, 107, 255, .7); font-weight: 600;
+  background: #7C6CFF !important; border-radius: 999px !important; text-shadow: none;
+  box-shadow: 0 8px 20px -10px rgba(124, 108, 255, .7); font-weight: 600;
 }
-.cove .knap-glossy:hover:not(:disabled) { background: #3B7BFF !important; filter: none; }
+.cove .knap-glossy:hover:not(:disabled) { background: #7C6CFF !important; filter: none; }
 .cove .knap-glossy:active:not(:disabled) { box-shadow: none; }
 .cove .knap-glas {
   background: rgba(255, 255, 255, .10) !important; border-radius: 999px !important;
@@ -365,7 +365,7 @@
 
 /* Felter */
 .cove .felt { background: rgba(0, 0, 0, .22) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); border-radius: 12px !important; }
-.cove .felt:focus, .cove .felt:focus-visible { box-shadow: inset 0 0 0 1px rgba(91, 146, 255, .9), 0 0 0 4px rgba(59, 123, 255, .22) !important; }
+.cove .felt:focus, .cove .felt:focus-visible { box-shadow: inset 0 0 0 1px rgba(154, 140, 255, .9), 0 0 0 4px rgba(124, 108, 255, .22) !important; }
 .cove .felt::placeholder, .cove input::placeholder, .cove textarea::placeholder { color: #8D8276; }
 
 /* Faner og segmenter: mørke piller, valgt er lysere grå */

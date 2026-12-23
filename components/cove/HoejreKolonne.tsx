@@ -149,7 +149,7 @@ function SignaturKort({ s, kanPaaminde }: { s: Signaturer; kanPaaminde: boolean 
           {s.raekker.map((r) => <SignaturRaekke key={r.id} r={r} kanPaaminde={kanPaaminde} />)}
         </ul>
       )}
-      <Link href="/ordrer?type=tilbud" className="mt-3 inline-flex items-center gap-0.5 text-sm font-medium text-[#5B92FF] hover:underline">
+      <Link href="/ordrer?type=tilbud" className="mt-3 inline-flex items-center gap-0.5 text-sm font-medium text-[#9A8CFF] hover:underline">
         Vis alle <ChevronRight className="h-3.5 w-3.5" />
       </Link>
     </section>
@@ -195,7 +195,7 @@ function SignaturRaekke({ r, kanPaaminde }: { r: Signaturer["raekker"][number]; 
         <div className="truncate text-xs text-[color:var(--cove-tekst-3)]">{r.kunde} · {sendt}</div>
         <div className="mt-1.5 flex items-center gap-2">
           <div className="h-1 flex-1 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full rounded-full" style={{ width: `${fremdrift * 100}%`, background: udloebet ? "#E5484D" : "#3B7BFF" }} />
+            <div className="h-full rounded-full" style={{ width: `${fremdrift * 100}%`, background: udloebet ? "#E5484D" : "#7C6CFF" }} />
           </div>
           {kanPaaminde && (udloebet ? (
             // Udløbet tilbud: åbn det, så det kan forlænges eller laves om

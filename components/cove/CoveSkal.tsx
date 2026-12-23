@@ -149,7 +149,6 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
   return (
     <div
       className="cove-scene"
-      data-bue={valg.bue}
       data-sidebjaelke={valg.sidebjaelke}
       data-fokus={valg.fokus ? "ja" : "nej"}
       data-minimeret={minimeret ? "ja" : "nej"}
@@ -160,41 +159,6 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
       <div className="lg:hidden">{mobilTop}</div>
 
       <div className="cove-gruppe" style={{ transform: `translate(${flyt.x}px, ${flyt.y}px)` }}>
-        {/* Toolbar-pillen over vinduet — med søgebaren til højre */}
-        <div className="cove-topraekke">
-        <div className="cove-toolbar" role="toolbar" aria-label="Vindue">
-          <button className="cove-tb-knap" aria-label="Tilbage" title="Tilbage" onClick={() => router.back()}><ArrowLeft className="h-[18px] w-[18px]" /></button>
-          <button className="cove-tb-knap" aria-label="Frem" title="Frem" onClick={() => router.forward()}><ArrowRight className="h-[18px] w-[18px]" /></button>
-          <button className="cove-tb-knap" aria-label="Genindlæs" title="Genindlæs" onClick={genindlaes}>
-            <RotateCw className={cn("h-[18px] w-[18px]", genindlaeser && "animate-spin")} />
-          </button>
-          <button className="cove-tb-knap" aria-label="Kopiér link" title="Kopiér link" onClick={kopierLink}><Copy className="h-[18px] w-[18px]" /></button>
-          <Notifikationer liste={notifikationer} variant="cove" />
-          {omraader.salg && (
-            <Link href="/opportunities#ny-opportunity" className="cove-tb-knap" aria-label="Ny opportunity" title="Ny opportunity"><Plus className="h-[18px] w-[18px]" /></Link>
-          )}
-          <div className="relative">
-            <button className={cn("cove-tb-knap", popover === "sider" && "aktiv")} aria-label="Alle sider" aria-expanded={popover === "sider"} onClick={() => setPopover(popover === "sider" ? null : "sider")}>
-              <LayoutGrid className="h-[18px] w-[18px]" />
-            </button>
-            {popover === "sider" && <AlleSider nav={nav} visIndstillinger={visIndstillinger} />}
-          </div>
-        </div>
-        <label className="cove-soegebar">
-          <Search className="h-[17px] w-[17px] shrink-0 text-[color:var(--cove-tekst-3)]" />
-          <input
-            type="search"
-            value=""
-            placeholder="Søg kunder, kontakter, ordrer …"
-            aria-label="Søg"
-            onFocus={(e) => { e.currentTarget.blur(); setSoegStart(""); setSoeg(true); }}
-            onChange={(e) => { setSoegStart(e.target.value); setSoeg(true); }}
-            className="flex-1 min-w-0 bg-transparent outline-none text-sm placeholder:text-[color:var(--cove-tekst-3)]"
-          />
-          <kbd className="cove-kbd">Ctrl K</kbd>
-        </label>
-        </div>
-
         {/* Vinduet: sidebjælke · midte · højre kolonne */}
         <div className="cove-vindue">
           <aside className="cove-panel cove-sidebjaelke" aria-label="Hovedmenu">
@@ -203,7 +167,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={brand.logo} alt="" className="h-10 w-10 rounded-full object-contain bg-white/90 p-1 shrink-0" />
               ) : (
-                <span className="cove-avatar h-10 w-10 text-sm shrink-0" style={{ background: "#E5484D" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
+                <span className="cove-avatar h-10 w-10 text-sm shrink-0" style={{ background: "#E30613" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
               )}
               <span className="cove-skjul-ikon min-w-0 flex-1">
                 <span className="block text-[15px] font-bold leading-tight truncate">CRM v2 Pro</span>
@@ -243,7 +207,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
               </form>
               {sidebjaelke.naeste && (
                 <Link href="/kalender" className="cove-aftale cove-skjul-ikon">
-                  <span className="block text-xs font-semibold text-[#5B92FF]">{naarTekst(sidebjaelke.naeste.dato)}</span>
+                  <span className="block text-xs font-semibold text-[#9A8CFF]">{naarTekst(sidebjaelke.naeste.dato)}</span>
                   <span className="block text-sm font-semibold leading-snug line-clamp-2">{sidebjaelke.naeste.emne}</span>
                   <span className="block text-xs text-[color:var(--cove-tekst-3)] truncate">
                     {typeTekst(sidebjaelke.naeste.type)}{sidebjaelke.naeste.kunde ? ` · ${sidebjaelke.naeste.kunde}` : ""}
@@ -254,6 +218,48 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
           </aside>
 
           <main className="cove-panel cove-midte">
+            {/* Topbar i vinduet: søgning til venstre, vinduets knapper til højre */}
+            <div className="g-topbar">
+              <label className="cove-soegebar">
+          <Search className="h-[17px] w-[17px] shrink-0 text-[color:var(--cove-tekst-3)]" />
+          <input
+            type="search"
+            value=""
+            placeholder="Søg kunder, kontakter, ordrer …"
+            aria-label="Søg"
+            onFocus={(e) => { e.currentTarget.blur(); setSoegStart(""); setSoeg(true); }}
+            onChange={(e) => { setSoegStart(e.target.value); setSoeg(true); }}
+            className="flex-1 min-w-0 bg-transparent outline-none text-sm placeholder:text-[color:var(--cove-tekst-3)]"
+          />
+          <kbd className="cove-kbd">Ctrl K</kbd>
+        </label>
+              <div className="flex-1" />
+<div className="cove-toolbar" role="toolbar" aria-label="Vindue">
+          <button className="cove-tb-knap" aria-label="Tilbage" title="Tilbage" onClick={() => router.back()}><ArrowLeft className="h-[18px] w-[18px]" /></button>
+          <button className="cove-tb-knap" aria-label="Frem" title="Frem" onClick={() => router.forward()}><ArrowRight className="h-[18px] w-[18px]" /></button>
+          <button className="cove-tb-knap" aria-label="Genindlæs" title="Genindlæs" onClick={genindlaes}>
+            <RotateCw className={cn("h-[18px] w-[18px]", genindlaeser && "animate-spin")} />
+          </button>
+          <button className="cove-tb-knap" aria-label="Kopiér link" title="Kopiér link" onClick={kopierLink}><Copy className="h-[18px] w-[18px]" /></button>
+          <Notifikationer liste={notifikationer} variant="cove" />
+          {omraader.salg && (
+            <Link href="/opportunities#ny-opportunity" className="cove-tb-knap" aria-label="Ny opportunity" title="Ny opportunity"><Plus className="h-[18px] w-[18px]" /></Link>
+          )}
+          <div className="relative">
+            <button className={cn("cove-tb-knap", popover === "sider" && "aktiv")} aria-label="Alle sider" aria-expanded={popover === "sider"} onClick={() => setPopover(popover === "sider" ? null : "sider")}>
+              <LayoutGrid className="h-[18px] w-[18px]" />
+            </button>
+            {popover === "sider" && <AlleSider nav={nav} visIndstillinger={visIndstillinger} />}
+          </div>
+                <span className="g-topbar-skille" aria-hidden />
+                <button className="cove-tb-knap" aria-label={valg.fokus ? "Afslut fokus" : "Fokus"} title={valg.fokus ? "Afslut fokus" : "Fokus"} onClick={() => setValg({ fokus: !valg.fokus })}>
+                  {valg.fokus ? <Minimize2 className="h-[18px] w-[18px]" /> : <Maximize2 className="h-[18px] w-[18px]" />}
+                </button>
+                <button className="cove-tb-knap" aria-label="Minimér" title="Minimér" onClick={() => setMinimeret(true)}>
+                  <Minus className="h-[18px] w-[18px]" />
+                </button>
+              </div>
+            </div>
             <div id="cove-midte-rul" className="cove-midte-rul">
               <div key={sti} className="cove-indhold">
                 <div className="cove-sidetitel-raekke">
@@ -261,22 +267,13 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
                   {/* Sidens hovedhandling (fx "+ Opret opportunity") lægges her af OpretDialog */}
                   <div id="cove-side-handling" className="flex items-center gap-2" />
                 </div>
+                {/* Årsmål og Signaturer står øverst på Dashboard */}
+                {sti === "/dashboard" && <div className="g-dashboard-top">{hoejre}</div>}
                 {children}
               </div>
-              {/* Fokus og smalle skærme: højre kolonnes kort under indholdet */}
-              <div className="cove-kort-under">{hoejre}</div>
-            </div>
-            <div className="cove-hjoerne">
-              <button className="cove-ikonknap h-8 w-8" aria-label={valg.fokus ? "Afslut fokus" : "Fokus"} title={valg.fokus ? "Afslut fokus" : "Fokus"} onClick={() => setValg({ fokus: !valg.fokus })}>
-                {valg.fokus ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-              </button>
-              <button className="cove-ikonknap h-8 w-8" aria-label="Minimér" title="Minimér" onClick={() => setMinimeret(true)}>
-                <Minus className="h-4 w-4" />
-              </button>
             </div>
           </main>
 
-          <aside className="cove-panel cove-hoejre" aria-label="Årsmål og signaturer">{hoejre}</aside>
         </div>
 
         {/* Trækhåndtag: træk for at flytte vinduet, dobbeltklik centrerer */}
@@ -300,7 +297,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
 
       {minimeret && (
         <button className="cove-minipille" onClick={() => setMinimeret(false)}>
-          <span className="cove-avatar h-7 w-7 text-[11px]" style={{ background: "#3B7BFF" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
+          <span className="cove-avatar h-7 w-7 text-[11px]" style={{ background: "#E30613" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
           <span className="font-semibold">CRM v2 Pro</span>
           <span className="text-[color:var(--cove-tekst-3)]">tryk for at åbne</span>
         </button>
