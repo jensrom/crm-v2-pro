@@ -72,7 +72,7 @@ export async function GET() {
   return new NextResponse(stream, {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="crm-pro-backup-${stempel}.json"`,
+      "Content-Disposition": `attachment; filename="crm-v2-pro-backup-${stempel}.json"`,
       "Cache-Control": "no-store",
     },
   });

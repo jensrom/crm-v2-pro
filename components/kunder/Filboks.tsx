@@ -29,7 +29,7 @@ function filstoerrelse(bytes: number): string {
 /**
  * Filboks -- upload + liste grupperet pr. kategori (kontrakt, plan,
  * moedereferat, email, andet). Ingen klient-JS: almindelige <form
- * action={...}> ligesom resten af CRM-Pro.
+ * action={...}> ligesom resten af CRM v2 Pro.
  */
 export function Filboks({ companyId, filer, forStor = false, kanSkrive = true }: { companyId: string; filer: FilRaekke[]; forStor?: boolean; kanSkrive?: boolean }) {
   const grupper = FILKATEGORIER

@@ -8,7 +8,7 @@ import { klokken } from "@/lib/format";
 /**
  * "Opdateret 14:32" med en genopfrisk-knap, og en stille automatik bagved.
  *
- * Der er ingen forbindelse mellem to CRM-Pro-installationer — de deler kun
+ * Der er ingen forbindelse mellem to CRM v2 Pro-installationer — de deler kun
  * databasefilen. Derfor kan Michaels indtastning ikke skubbes over på din
  * skærm; den skal hentes. Det er præcis hvad det her gør, med jævne mellemrum.
  *

@@ -198,7 +198,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
         {/* Vinduet: sidebjælke · midte · højre kolonne */}
         <div className="cove-vindue">
           <aside className="cove-panel cove-sidebjaelke" aria-label="Hovedmenu">
-            <Link href="/dashboard" className="cove-firma" title={brand.subtitle ? `CRM-Pro · ${brand.subtitle}` : "CRM-Pro"}>
+            <Link href="/dashboard" className="cove-firma" title={brand.subtitle ? `CRM v2 Pro · ${brand.subtitle}` : "CRM v2 Pro"}>
               {brand.logo ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={brand.logo} alt="" className="h-10 w-10 rounded-full object-contain bg-white/90 p-1 shrink-0" />
@@ -206,7 +206,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
                 <span className="cove-avatar h-10 w-10 text-sm shrink-0" style={{ background: "#E5484D" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
               )}
               <span className="cove-skjul-ikon min-w-0 flex-1">
-                <span className="block text-[15px] font-bold leading-tight truncate">CRM-Pro</span>
+                <span className="block text-[15px] font-bold leading-tight truncate">CRM v2 Pro</span>
                 {brand.subtitle && <span className="block text-xs text-[color:var(--cove-tekst-3)] truncate">{brand.subtitle}</span>}
               </span>
               <ChevronDown className="cove-skjul-ikon h-4 w-4 text-[color:var(--cove-tekst-3)] shrink-0" />
@@ -301,7 +301,7 @@ function Skal({ brand, bruger, omraader, visIndstillinger, hotAntal, sidebjaelke
       {minimeret && (
         <button className="cove-minipille" onClick={() => setMinimeret(false)}>
           <span className="cove-avatar h-7 w-7 text-[11px]" style={{ background: "#3B7BFF" }}>{(brand.markText ?? "CP").slice(0, 2)}</span>
-          <span className="font-semibold">CRM-Pro</span>
+          <span className="font-semibold">CRM v2 Pro</span>
           <span className="text-[color:var(--cove-tekst-3)]">tryk for at åbne</span>
         </button>
       )}
@@ -382,7 +382,7 @@ function Hjaelp({ luk }: { luk: () => void }) {
   return (
     <div className="cove-dialog-bag" onClick={luk}>
       <div className="cove-dialog" role="dialog" aria-modal="true" aria-labelledby="hjaelp-titel" onClick={(e) => e.stopPropagation()}>
-        <h2 id="hjaelp-titel" className="text-xl font-semibold">Hjælp til CRM-Pro</h2>
+        <h2 id="hjaelp-titel" className="text-xl font-semibold">Hjælp til CRM v2 Pro</h2>
         <ul className="mt-3 flex flex-col gap-2 text-sm text-[color:var(--cove-tekst-2)]">
           <li><b className="text-[color:var(--cove-tekst)]">Søg</b> — klik i søgefeltet øverst eller tryk Ctrl K for at finde kunder, kontakter, opportunities og ordrer.</li>
           <li><b className="text-[color:var(--cove-tekst)]">Aa</b> — vælg udseende: Cove eller det nordiske design, hvor meget vinduet buer, bevægelse og sidebjælke.</li>

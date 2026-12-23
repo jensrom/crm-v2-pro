@@ -149,7 +149,7 @@ export function MobilNav({
               <div className="knap-glossy h-9 w-9 rounded-md grid place-items-center text-xs font-bold shrink-0">{maerke}</div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="font-serif text-[15px] font-semibold leading-tight">CRM-Pro</div>
+              <div className="font-serif text-[15px] font-semibold leading-tight">CRM v2 Pro</div>
               {undertekst && <div className="text-xs text-muted-foreground truncate">{undertekst}</div>}
             </div>
             <button

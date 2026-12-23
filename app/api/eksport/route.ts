@@ -61,7 +61,7 @@ export async function GET(req: Request) {
   return new NextResponse(JSON.stringify(data, null, 1), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="crm-pro-eksport-${dato}${medFiler ? "-med-filer" : ""}.json"`,
+      "Content-Disposition": `attachment; filename="crm-v2-pro-eksport-${dato}${medFiler ? "-med-filer" : ""}.json"`,
       "Cache-Control": "private, no-store",
     },
   });

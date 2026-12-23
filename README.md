@@ -1,4 +1,8 @@
-# CRM-Pro
+# CRM v2 Pro
+
+Kopi af CRM-Pro med hele backenden, til **Plesner Tech**. Nyt udseende bygges efter [docs/UI-OPSKRIFT-glassy.md](docs/UI-OPSKRIFT-glassy.md). Egen database og eget Vercel-projekt — deler intet med CRM-Pro.
+
+---
 
 CRM over Idus Online-kunderne: salg og teknik i ét værktøj. Kunder, licenser og tilkøb, katalog,
 tilbud, ordrebekræftelser, fornyelser, licensbeviser, sager, klippekort, logbog og notater.

@@ -30,7 +30,7 @@ export type TopbarBruger = { initials: string; name: string; erAdmin: boolean; e
 export function AppTopbar({ bruger, maerke, utenOpdatering = false, notifikationer }: { bruger: TopbarBruger; maerke?: { logo: string | null; tekst: string | null }; utenOpdatering?: boolean; notifikationer?: Notifikation[] }) {
   const sti = usePathname();
   const rod = "/" + (sti.split("/")[1] ?? "");
-  const titel = TITLER[rod] ?? (rod === "/notater" ? "Kundenotater" : "CRM-Pro");
+  const titel = TITLER[rod] ?? (rod === "/notater" ? "Kundenotater" : "CRM v2 Pro");
 
   return (
     <header

@@ -1,5 +1,5 @@
 {
-  "name": "crm-pro",
+  "name": "crm-v2-pro",
   "version": "1.0.2",
   "private": true,
   "description": "CRM over Idus Online-kunderne — salg og teknik i ét. Kører på Vercel med Postgres (Neon).",

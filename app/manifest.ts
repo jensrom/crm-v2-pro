@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-/** Gør det muligt at lægge CRM-Pro på hjemmeskærmen og åbne den som en app. */
+/** Gør det muligt at lægge CRM v2 Pro på hjemmeskærmen og åbne den som en app. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CRM-Pro",
-    short_name: "CRM-Pro",
+    name: "CRM v2 Pro",
+    short_name: "CRM v2 Pro",
     description: "Kunder, licenser og salg i ét CRM.",
     start_url: "/dashboard",
     display: "standalone",

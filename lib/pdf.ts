@@ -54,7 +54,7 @@ class Dok {
   async start() {
     this.pdf = await PDFDocument.create();
     this.pdf.setTitle(this.titel);
-    this.pdf.setCreator("CRM-Pro");
+    this.pdf.setCreator("CRM v2 Pro");
     this.f = await this.pdf.embedFont(StandardFonts.Helvetica);
     this.fb = await this.pdf.embedFont(StandardFonts.HelveticaBold);
     this.logo = await this.indlejrLogo(this.afsender.logo);
@@ -1319,7 +1319,7 @@ export async function lavMailudskrift(d: {
 /** Lægger flere PDF'er sammen til én (fx alle licensbeviser på en ordre). */
 export async function samlPdf(filer: Uint8Array[]) {
   const ud = await PDFDocument.create();
-  ud.setCreator("CRM-Pro");
+  ud.setCreator("CRM v2 Pro");
   for (const f of filer) {
     const kilde = await PDFDocument.load(f);
     for (const side of await ud.copyPages(kilde, kilde.getPageIndices())) ud.addPage(side);

@@ -57,7 +57,7 @@ export function AppSidebar({
           </div>
         )}
         <div className="min-w-0">
-          <div className="font-serif text-sm font-semibold leading-tight" style={{ color: "hsl(var(--sidebar-fg-strong))" }}>CRM-Pro</div>
+          <div className="font-serif text-sm font-semibold leading-tight" style={{ color: "hsl(var(--sidebar-fg-strong))" }}>CRM v2 Pro</div>
           <div className="text-[10px] leading-tight truncate" style={{ color: "hsl(var(--sidebar-fg))" }}>
             {undertekst}
           </div>

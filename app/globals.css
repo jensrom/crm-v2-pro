@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    /* CRM-Pro — glossy glas, lyst tema ("blank is").
+    /* CRM v2 Pro — glossy glas, lyst tema ("blank is").
        HSL-tripler til komponentbiblioteket; glas-værdierne nederst er rå CSS. */
     --background: 210 38% 94%;       /* #eaf0f6 */
     --foreground: 213 55% 13%;       /* #0f1f33 */

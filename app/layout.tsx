@@ -5,10 +5,10 @@ import "./cove.css";
 import { TEMA_KIKS, gyldigtTema, temaKlasser } from "@/lib/tema";
 
 export const metadata: Metadata = {
-  title: "CRM-Pro",
+  title: "CRM v2 Pro",
   description: "Kunder, licenser, pipeline og ordrer i ét CRM.",
-  applicationName: "CRM-Pro",
-  appleWebApp: { capable: true, title: "CRM-Pro", statusBarStyle: "default" },
+  applicationName: "CRM v2 Pro",
+  appleWebApp: { capable: true, title: "CRM v2 Pro", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

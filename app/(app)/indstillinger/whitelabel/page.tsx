@@ -49,7 +49,7 @@ export default async function WhitelabelSide({
       <Card>
         <CardHeader
           title="Logo og undertekst"
-          description="Logo og undertekst i sidebjælken. Navnet CRM-Pro står fast. Tom undertekst = ingen undertekst."
+          description="Logo og undertekst i sidebjælken. Navnet CRM v2 Pro står fast. Tom undertekst = ingen undertekst."
         />
         <CardBody>
           <form action={gemWhitelabel} className="flex flex-col gap-5">
@@ -71,7 +71,7 @@ export default async function WhitelabelSide({
                   </div>
                 )}
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold leading-tight" style={{ color: "hsl(var(--sidebar-fg-strong))" }}>CRM-Pro</div>
+                  <div className="text-sm font-semibold leading-tight" style={{ color: "hsl(var(--sidebar-fg-strong))" }}>CRM v2 Pro</div>
                   <div className="text-[10px] leading-tight truncate" style={{ color: "hsl(var(--sidebar-fg))" }}>
                     {undertekst}
                   </div>
@@ -89,7 +89,7 @@ export default async function WhitelabelSide({
                 maxLength={60}
               />
               <p className="text-xs text-muted-foreground mt-1.5">
-                Linjen under CRM-Pro. Lad den stå tom for at fjerne den helt.
+                Linjen under CRM v2 Pro. Lad den stå tom for at fjerne den helt.
               </p>
             </div>
 
@@ -150,7 +150,7 @@ export default async function WhitelabelSide({
 
       <p className="text-xs text-muted-foreground flex items-start gap-2 max-w-prose">
         <ImageIcon className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-        Selve navnet CRM-Pro er ikke sat op til at kunne ændres. Sig til hvis det også skal være et felt.
+        Selve navnet CRM v2 Pro er ikke sat op til at kunne ændres. Sig til hvis det også skal være et felt.
       </p>
     </div>
   );
