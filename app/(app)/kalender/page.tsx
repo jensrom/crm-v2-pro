@@ -161,7 +161,7 @@ export default async function KalenderSide({ searchParams }: { searchParams: Pro
                   )}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className={cn("h-7 min-w-7 px-1.5 rounded-full grid place-items-center text-sm tabular-nums", er.idag ? "bg-[#2E6BFF] text-white font-semibold" : "text-foreground/80")}>
+                    <span className={cn("h-7 min-w-7 px-1.5 rounded-full grid place-items-center text-sm tabular-nums", er.idag ? "bg-[#7C6CFF] text-white font-semibold" : "text-foreground/80")}>
                       {d.getDate()}
                     </span>
                     {!maaned && <span className="text-xs text-muted-foreground"><span className="sm:hidden">{UGEDAGE[i % 7]} · </span>{MAANEDER[d.getMonth()].slice(0, 3)}</span>}

@@ -23,8 +23,10 @@ export default async function OpsaetningSide({
   const kraeverKode = process.env.NODE_ENV === "production";
 
   return (
-    <div className="min-h-screen grid place-items-center bg-background p-6">
-      <div className="w-full max-w-md flex flex-col gap-5">
+    <div className="g-login-scene">
+      <div className="g-lys g-lys-1" aria-hidden />
+      <div className="g-lys g-lys-2" aria-hidden />
+      <div className="g-login-kort w-full max-w-md flex flex-col gap-5" style={{ ["--snit" as string]: "48px" }}>
         <div>
           <h1 className="text-xl font-semibold">Opret den første bruger</h1>
           <p className="text-sm text-muted-foreground mt-1">

@@ -4,7 +4,7 @@ import { kortBeloeb } from "@/lib/format";
  * Enkle søjler i ren CSS — ét tal pr. søjle, værdien står over søjlen.
  * Bruges til "Vundet årsværdi" (lodret, pr. måned) og "Pipeline pr. produkt" (vandret).
  */
-export function LodretteSoejler({ data, farve = "#3B7BFF" }: { data: { navn: string; vaerdi: number; fremhaev?: boolean }[]; farve?: string }) {
+export function LodretteSoejler({ data, farve = "#7C6CFF" }: { data: { navn: string; vaerdi: number; fremhaev?: boolean }[]; farve?: string }) {
   const maks = Math.max(1, ...data.map((d) => d.vaerdi));
   return (
     <div className="flex items-end gap-1.5 h-44 pt-5" role="img" aria-label={data.map((d) => `${d.navn}: ${kortBeloeb(d.vaerdi)}`).join(", ")}>

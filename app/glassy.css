@@ -1,0 +1,345 @@
+/* ==================================================================
+   CRM v2 Pro — Glassy (docs/UI-OPSKRIFT-glassy.md)
+   Sort scene · svævende mørkt glas · violet til interaktion og data ·
+   Plesner Tech-rød til brand, aktiv-markør og fare.
+   Lagt oven på cove.css: kun udseende — ingen funktioner ændres.
+   ================================================================== */
+
+/* ---------- Tokens ---------- */
+.dark.cove {
+  --g-sort: #000000;
+  --g-tekst: #F4F6F8;
+  --g-tekst-2: #A7B0BC;
+  --g-tekst-3: #7E8593;
+  --g-violet: #7C6CFF;
+  --g-violet-lys: #9A8CFF;
+  --g-indigo-1: #2F2AA6;
+  --g-indigo-2: #655DEB;
+  --g-roed: #E30613;
+  --g-roed-moerk: #A70F08;
+  --g-glas: rgba(18, 16, 26, .72);
+  --g-kort-top: rgba(255, 255, 255, .06);
+  --g-kort-bund: rgba(10, 10, 16, .55);
+  --g-kant: rgba(255, 255, 255, .12);
+  --g-kant-top: rgba(255, 255, 255, .20);
+  --g-pop: #101318;
+  --g-aktiv: #2A2F37;
+
+  /* Tailwind-tokens (HSL) */
+  --background: 0 0% 0%;
+  --foreground: 210 20% 96%;
+  --card: 240 14% 9%;
+  --card-foreground: 210 20% 96%;
+  --popover: 220 20% 8%;
+  --popover-foreground: 210 20% 96%;
+  --primary: 247 100% 77%;            /* #9A8CFF — links og fremhævninger på mørkt */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 10% 18%;
+  --secondary-foreground: 210 20% 96%;
+  --muted: 220 9% 16%;
+  --muted-foreground: 215 12% 70%;    /* #A7B0BC */
+  --accent: 247 100% 71%;             /* #7C6CFF */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 357 95% 46%;         /* Plesner Tech-rød */
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 10% 22%;
+  --input: 220 10% 24%;
+  --ring: 247 100% 71%;
+
+  --success-rgb: 34 197 94;           /* #22C55E */
+  --warning-rgb: 251 146 60;          /* #FB923C */
+  --danger-rgb: 248 113 113;          /* #F87171 — fejltekst på mørkt */
+  --info-rgb: 56 189 248;             /* #38BDF8 */
+
+  --radius: 14px;
+  --radius-flade: 22px;
+
+  --sidebar-bg: 240 14% 7%;
+  --sidebar-fg: 215 12% 70%;
+  --sidebar-fg-strong: 210 20% 96%;
+  --sidebar-active-bg: 216 13% 19%;
+  --sidebar-active-fg: 210 20% 96%;
+  --sidebar-hover-bg: 220 10% 14%;
+  --sidebar-border: 220 10% 18%;
+
+  --kant: var(--g-kant);
+  --linje: rgba(255, 255, 255, .07);
+  --felt: rgba(255, 255, 255, .04);
+  --felt-kant: rgba(255, 255, 255, .14);
+  --placeholder: #7E8593;
+  --hover: rgba(255, 255, 255, .06);
+
+  --cove-tekst: var(--g-tekst);
+  --cove-tekst-2: var(--g-tekst-2);
+  --cove-tekst-3: var(--g-tekst-3);
+  --cove-blaa: var(--g-violet);
+}
+
+/* ---------- Den sorte scene ---------- */
+.cove body,
+.cove body:not(:has(.cove-scene)) { background: #000 !important; background-image: none !important; color: var(--g-tekst); }
+.cove ::selection { background: rgba(124, 108, 255, .45); color: #fff; }
+.cove select option { background: var(--g-pop); color: var(--g-tekst); }
+.cove ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); }
+
+/* To svage violette lyspletter bag vinduet — lys, ikke billede */
+.cove-stue {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; filter: none;
+  background:
+    radial-gradient(800px 800px at 88% 8%, rgba(59, 29, 99, .35) 0%, rgba(59, 29, 99, 0) 70%),
+    radial-gradient(760px 760px at 8% 96%, rgba(59, 29, 99, .22) 0%, rgba(59, 29, 99, 0) 70%),
+    #000;
+}
+.cove-stue::after { display: none; }
+
+/* ---------- Vinduet: ét svævende glaspanel ---------- */
+@media (min-width: 1024px) {
+  .cove-gruppe { left: 0; right: 0; padding: 24px 28px 14px; gap: 10px; }
+  .cove-vindue {
+    --sb: 248px;
+    width: min(100%, 1720px); height: calc(100vh - 62px); margin: 0 auto;
+    display: grid; grid-template-columns: var(--sb) minmax(0, 1fr); gap: 0;
+    perspective: none;
+    border-radius: 30px; overflow: hidden;
+    background: var(--g-glas);
+    border: 1px solid var(--g-kant);
+    box-shadow: 0 60px 140px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(22px) saturate(130%); backdrop-filter: blur(22px) saturate(130%);
+  }
+  [data-sidebjaelke="ikoner"] .cove-vindue { --sb: 76px; }
+  [data-fokus="ja"] .cove-vindue { grid-template-columns: minmax(0, 1fr); }
+
+  .cove-panel {
+    border-radius: 0; background: transparent; border: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; transform: none !important;
+  }
+  .cove-sidebjaelke { border-right: 1px solid rgba(255, 255, 255, .07); padding: 18px 12px; background: rgba(0, 0, 0, .18); }
+  .cove-midte { display: flex; flex-direction: column; background: transparent; }
+  .cove-midte-rul { flex: 1; height: auto; min-height: 0; padding: 26px 28px 56px; }
+
+  /* Topbar i vinduet */
+  .g-topbar {
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    padding: 14px 22px; border-bottom: 1px solid rgba(255, 255, 255, .07);
+  }
+  .g-topbar .cove-soegebar {
+    width: min(420px, 46%); height: 42px; padding: 0 8px 0 14px;
+    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .10);
+    box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .g-topbar .cove-soegebar:hover, .g-topbar .cove-soegebar:focus-within { border-color: rgba(154, 140, 255, .55); background: rgba(255, 255, 255, .06); }
+  .g-topbar .cove-toolbar {
+    height: auto; padding: 0; gap: 6px; background: none; border: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .g-topbar .cove-tb-knap {
+    width: 36px; height: 36px; border-radius: 999px; color: var(--g-tekst-2);
+    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .10);
+  }
+  .g-topbar .cove-tb-knap:hover, .g-topbar .cove-tb-knap.aktiv { color: #fff; background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .18); }
+  .g-topbar-skille { width: 1px; height: 22px; background: rgba(255, 255, 255, .10); margin: 0 4px; }
+
+  .cove-haandtag { background: rgba(255, 255, 255, .22); height: 5px; width: 96px; }
+}
+@media (max-width: 1023px) { .g-topbar { display: none; } }
+
+/* ---------- Sidebjælke ---------- */
+.cove-firma { padding: 6px 8px 14px; margin-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.cove-gruppe-titel { color: var(--g-tekst-3); font-size: 11px; letter-spacing: .08em; font-weight: 600; }
+.cove-nav-raekke { position: relative; color: var(--g-tekst-2); border-radius: 12px; }
+.cove-nav-raekke:hover { background: rgba(255, 255, 255, .05); color: var(--g-tekst); }
+.cove-nav-raekke.on { background: var(--g-aktiv); color: #fff; font-weight: 600; }
+.cove-nav-raekke.on::before {
+  content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--g-roed);
+}
+.cove-nav-raekke:focus-visible { outline: 2px solid var(--g-violet); outline-offset: 2px; }
+
+/* ---------- Sidehoved ---------- */
+.cove-sidetitel { font-size: 30px; font-weight: 700; letter-spacing: -.025em; color: var(--g-tekst); }
+
+/* ---------- Kort ---------- */
+.cove .glas,
+.cove .cove-kort {
+  background: linear-gradient(180deg, var(--g-kort-top) 0%, var(--g-kort-bund) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px var(--g-kant) !important;
+  border-radius: 22px !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cove .cove-kort { padding: 20px; border: 0; }
+.cove .bg-card:not(input):not(select):not(textarea):not(.glas) {
+  background: linear-gradient(180deg, var(--g-kort-top) 0%, var(--g-kort-bund) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px var(--g-kant);
+}
+.cove .vip:hover { transform: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .18) !important; }
+/* Ét fremhævet KPI-kort: dyb indigo med blødt violet glow */
+.cove .glas.toning-blaa {
+  background: linear-gradient(150deg, rgba(101, 93, 235, .55) 0%, rgba(47, 42, 166, .55) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(154, 140, 255, .45), 0 20px 50px -18px rgba(124, 108, 255, .55) !important;
+}
+.cove .glas.toning-blaa .stat-vaerdi { color: #fff !important; }
+.cove .glas.toning-groen { background: linear-gradient(180deg, rgba(34, 197, 94, .14) 0%, rgba(10, 10, 16, .55) 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(34, 197, 94, .32) !important; }
+.cove .glas.toning-orange { background: linear-gradient(180deg, rgba(251, 146, 60, .14) 0%, rgba(10, 10, 16, .55) 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(251, 146, 60, .32) !important; }
+.cove .kort-titel, .cove .cove-kort-titel { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--g-tekst); }
+.cove .stat-label { color: var(--g-tekst-2); font-size: 12px; font-weight: 500; }
+.cove .stat-vaerdi { font-weight: 700; letter-spacing: -.025em; font-size: min(30px, 15cqi); color: var(--g-tekst); }
+
+/* ---------- Knapper ---------- */
+.cove-knap-primaer { background: #F4F6F8 !important; color: #0B0C10 !important; box-shadow: 0 8px 24px -12px rgba(255,255,255,.35); }
+.cove-knap-primaer:hover { background: #fff !important; }
+/* Primær: lys pille med sort tekst */
+.cove .knap-glossy {
+  background: #F4F6F8 !important; color: #0B0C10 !important; border-radius: 999px !important;
+  box-shadow: 0 8px 24px -12px rgba(255, 255, 255, .35) !important; font-weight: 600; text-shadow: none;
+}
+.cove .knap-glossy:hover:not(:disabled) { background: #FFFFFF !important; }
+.cove .knap-glossy svg { color: #0B0C10; }
+/* Sekundær: mørkt glas med lys kant */
+.cove .knap-glas {
+  background: rgba(255, 255, 255, .05) !important; color: var(--g-tekst) !important; border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important;
+}
+.cove .knap-glas:hover:not(:disabled) { background: rgba(255, 255, 255, .10) !important; }
+.cove button.bg-destructive { background: var(--g-roed) !important; border-radius: 999px; }
+
+/* ---------- Felter ---------- */
+.cove input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
+.cove select, .cove textarea, .cove .felt {
+  background-color: rgba(255, 255, 255, .04) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  border-radius: 12px !important;
+  color: var(--g-tekst);
+}
+.cove .felt { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important; }
+.cove input:not([type=checkbox]):not([type=radio]):focus-visible, .cove select:focus-visible, .cove textarea:focus-visible, .cove .felt:focus, .cove .felt:focus-visible {
+  outline: none; border-color: #A78BFA !important; background-color: rgba(124, 108, 255, .08) !important;
+  box-shadow: 0 0 0 1px #A78BFA, 0 0 0 4px rgba(124, 108, 255, .22) !important;
+}
+.cove .felt::placeholder, .cove input::placeholder, .cove textarea::placeholder { color: var(--g-tekst-3); }
+.cove input[type=checkbox] { accent-color: #8B5CF6; }
+.cove label { color: #DDE2E8; }
+
+/* ---------- Faner, segmenter, mærker ---------- */
+.cove .spor, .cove .cove-segment { background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); border-radius: 999px; }
+.cove .pille[aria-current="page"], .cove .pille[aria-selected="true"], .cove .cove-segment button.on {
+  background: #F4F6F8; color: #0B0C10 !important; box-shadow: none;
+}
+.cove .pille[aria-current="page"] svg, .cove .pille[aria-selected="true"] svg { color: #0B0C10 !important; }
+.cove .nav-on { background: var(--g-aktiv) !important; }
+.cove span.maerke-glans { font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+
+/* ---------- Tabeller og lister ---------- */
+.cove thead th { color: var(--g-tekst-3); font-size: 11px; letter-spacing: .06em; }
+.cove tbody tr { border-color: rgba(255, 255, 255, .06) !important; }
+.cove .stribe:nth-child(even) { background-color: rgba(255, 255, 255, .03); }
+.cove .stribe:hover, .cove [data-href]:hover { background-color: rgba(255, 255, 255, .06); }
+.cove .raekke-tilbud { background-color: rgba(251, 146, 60, .06); }
+.cove .raekke-tilbud:nth-child(even) { background-color: rgba(251, 146, 60, .10); }
+.cove .raekke-ordre { background-color: rgba(34, 197, 94, .05); }
+.cove .raekke-ordre:nth-child(even) { background-color: rgba(34, 197, 94, .09); }
+
+/* ---------- Popover, dialog, søgning, toast ---------- */
+.cove-dialog-bag { background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cove-dialog, .cove-soeg, .cove-popover, .cove-toast, .cove-minipille {
+  background: var(--g-pop) !important; border: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+  color: var(--g-tekst);
+}
+.cove-dialog, .cove-soeg { border-radius: 22px; }
+.cove-kbd { background: rgba(255, 255, 255, .06); color: var(--g-tekst-3); border-radius: 8px; }
+
+/* ---------- Dashboard: Årsmål og Signaturer øverst ---------- */
+.g-dashboard-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.g-dashboard-top .cove-kort { min-width: 0; }
+
+/* ---------- Mobil ---------- */
+.cove .glas-topbar { background: rgba(10, 10, 14, .9); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .07); }
+.cove .glas.glas-nav { background: rgba(10, 10, 14, .92) !important; }
+@media (max-width: 1023px) {
+  .cove-scene { background: #000; }
+  .cove-midte-rul { background: transparent; }
+}
+
+/* ==================================================================
+   Login — Glassy Login V3 tilpasset (initialer + PIN, ingen flip)
+   ================================================================== */
+.g-login-scene {
+  position: relative; min-height: 100vh; display: grid; place-items: center; padding: 28px 18px;
+  background: #000; overflow: hidden; color: var(--g-tekst, #F4F6F8);
+}
+.g-lys { position: absolute; width: 820px; height: 820px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(59, 29, 99, .35), rgba(59, 29, 99, 0)); }
+.g-lys-1 { top: -300px; right: -240px; }
+.g-lys-2 { bottom: -320px; left: -260px; opacity: .65; }
+
+.g-login-wrap { position: relative; width: min(580px, 100%); --snit: 60px; }
+.g-login-kort {
+  position: relative; z-index: 1; padding: 38px 42px 36px;
+  background: linear-gradient(225deg, rgba(40, 28, 64, .62) 0%, rgba(16, 10, 28, .70) 100%);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border-radius: 18px;
+  clip-path: polygon(var(--snit) 0, 100% 0, 100% calc(100% - var(--snit)), calc(100% - var(--snit)) 100%, 0 100%, 0 var(--snit));
+  box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .26), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.g-login-wrap::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 18px; pointer-events: none;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .9), 0 0 80px -20px rgba(139, 92, 246, .18);
+}
+/* Den lyse kant langs de to afskårne hjørner */
+.g-flig {
+  position: absolute; z-index: 2; pointer-events: none; height: 1px; width: calc(var(--snit) * 1.4142);
+  background: rgba(196, 181, 253, .34); transform-origin: center;
+}
+.g-flig-tl { left: calc(var(--snit) * -0.2071); top: calc(var(--snit) / 2); transform: rotate(-45deg); }
+.g-flig-br { right: calc(var(--snit) * -0.2071); bottom: calc(var(--snit) / 2); transform: rotate(-45deg); }
+
+.g-login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 21px; min-height: 32px; }
+.g-login-mark { display: grid; place-items: center; height: 32px; min-width: 32px; padding: 0 8px; border-radius: 10px; background: var(--g-roed, #E30613); color: #fff; font-weight: 700; font-size: 13px; }
+.g-login-firma { font-size: 13px; font-weight: 600; color: #E4DEF2; }
+.g-login-titel { font-size: 31px; font-weight: 650; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
+.g-gradient-tekst { background: linear-gradient(90deg, #C4B5FD, #8B5CF6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.g-login-under { margin: 6px 0 22px; font-size: 13px; color: #A79BC0; }
+.g-login-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: #E4DEF2; }
+.g-login-fejl {
+  display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+  color: #FCA5A5; background: rgba(248, 113, 113, .10); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, .35);
+}
+
+.g-felt {
+  position: relative; display: flex; align-items: center; height: 44px; border-radius: 10px;
+  background: rgba(30, 20, 50, .55); box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .20);
+  transition: background .2s, box-shadow .2s;
+}
+.g-felt:focus-within { background: rgba(76, 45, 130, .35); box-shadow: inset 0 0 0 1px #A78BFA, 0 0 0 4px rgba(139, 92, 246, .18); }
+.g-felt-ikon { position: absolute; left: 14px; width: 16px; height: 16px; color: #9488B3; transition: color .2s; }
+.g-felt:focus-within .g-felt-ikon { color: #A78BFA; }
+.g-felt input {
+  flex: 1; height: 100%; min-width: 0; padding: 0 44px 0 42px; border: 0 !important; outline: none;
+  background: transparent !important; box-shadow: none !important; color: #F4F0FF; font-size: 14px;
+}
+.g-felt input::placeholder { color: #7E7398; }
+.g-felt-oeje { position: absolute; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #9488B3; }
+.g-felt-oeje:hover, .g-felt-oeje[aria-pressed="true"] { color: #A78BFA; }
+.g-felt-oeje:focus-visible { outline: 2px solid #A78BFA; }
+
+.g-login-knap {
+  margin-top: 6px; height: 46px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: #fff;
+  background: linear-gradient(90deg, #A78BFA 0%, #7C3AED 100%);
+  box-shadow: 0 12px 30px -10px rgba(124, 58, 237, .45);
+  transition: filter .2s, box-shadow .2s;
+}
+.g-login-knap:hover { filter: brightness(1.1); box-shadow: 0 14px 36px -8px rgba(124, 58, 237, .6); }
+.g-login-knap:focus-visible { outline: 2px solid #C4B5FD; outline-offset: 2px; }
+.g-login-pil { transition: transform .2s; }
+.g-login-knap:hover .g-login-pil { transform: translateX(3px); }
+.g-login-hjaelp { margin-top: 18px; font-size: 12px; color: #8F86A6; }
+
+@media (max-width: 520px) {
+  .g-login-wrap { --snit: 34px; }
+  .g-login-kort { padding: 30px 22px 26px; }
+  .g-login-titel { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-login-knap, .g-login-pil, .g-felt { transition: none; }
+}

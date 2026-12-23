@@ -16,7 +16,7 @@ const IKON: Record<NotifType, typeof Bell> = {
   tilbud: FileText,
   intern: ClipboardCheck,
 };
-const FARVE = { handling: "#3B7BFF", advarsel: "#E8A13A", info: "#8D8276" } as const;
+const FARVE = { handling: "#7C6CFF", advarsel: "#E8A13A", info: "#8D8276" } as const;
 
 function hvornaar(iso: string) {
   const d = new Date(iso);
