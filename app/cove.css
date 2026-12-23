@@ -517,7 +517,7 @@ html[data-bevaegelse="reduceret"] .cove .vip:hover { transform: none; }
 @container (max-width: 420px) { .tbl-katalog :is(th, td):nth-child(2) { display: none; } }
 
 /* Tilbud & ordrer i smalt panel: kun hovedmærket (Tilbud/Ordre) — rækken bliver på én linje */
-@container (max-width: 1000px) { .tbl-ordrer .maerke-ekstra { display: none; } }
+@container (max-width: 1120px) { .tbl-ordrer .maerke-ekstra { display: none; } }
 @container (max-width: 760px)  { .cove-midte-rul .tbl-ordrer td:nth-child(4) { max-width: 10rem; } }
 @container (max-width: 760px) {
   .cove-midte-rul table th { white-space: normal; }
